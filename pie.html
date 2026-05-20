@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pie Chart</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#0f172a;
+color:white;
+padding:15px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+.title{
+font-size:48px;
+font-weight:bold;
+margin:30px 0;
+word-break:break-word;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:25px;
+overflow:hidden;
+}
+
+.chart-box{
+background:white;
+border-radius:20px;
+padding:15px;
+}
+
+canvas{
+width:100% !important;
+height:auto !important;
+}
+
+a{
+display:inline-block;
+padding:18px 30px;
+background:#2563eb;
+color:white;
+text-decoration:none;
+border-radius:18px;
+margin-top:25px;
+font-size:22px;
+}
+
+@media screen and (max-width:768px){
+
+.title{
+font-size:34px;
+}
+
+a{
+width:100%;
+text-align:center;
+font-size:18px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="title">🥧 Pie Chart</h1>
+
+<div class="card">
+
+<div class="chart-box">
+<canvas id="pieChart"></canvas>
+</div>
+
+</div>
+
+<a href="index.html">⬅ กลับหน้าแรก</a>
+
+</div>
+
+<script>
+
+new Chart(document.getElementById('pieChart'),{
+
+type:'pie',
+
+data:{
+
+labels:[
+'แอร์',
+'ไฟฟ้าใช้ในการปลืต',
+'ไฟฟ้าทั่วไป',
+'อื่นๆ'
+],
+
+datasets:[{
+
+data:[40,25,20,15]
+
+}]
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

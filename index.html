@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Electric Miter Power</title>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+<style>
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+padding:20px;
+}
+.header{
+background:#1e293b;
+padding:25px;
+border-radius:20px;
+text-align:center;
+margin-bottom:20px;
+}
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:20px;
+margin-bottom:20px;
+}
+a,button{
+display:block;
+padding:15px;
+background:#2563eb;
+color:white;
+text-decoration:none;
+margin-top:10px;
+border-radius:12px;
+text-align:center;
+font-size:18px;
+border:none;
+width:100%;
+cursor:pointer;
+}
+input{
+width:100%;
+padding:14px;
+border-radius:10px;
+margin-top:10px;
+border:none;
+}
+.table-box{
+overflow:auto;
+margin-top:20px;
+}
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+color:black;
+border-radius:10px;
+overflow:hidden;
+}
+th,td{
+padding:10px;
+border:1px solid #ddd;
+text-align:left;
+}
+th{
+background:#2563eb;
+color:white;
+}
+.success{
+color:#22c55e;
+font-weight:bold;
+margin-top:10px;
+}
+.error{
+color:#ef4444;
+font-weight:bold;
+margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>⚡ Auto Electric Miter Power</h1>
+<p>ระบบสรุปการใช้ไฟฟ้าต่อวัน พร้อมเปิดไฟล์ Excel เพื่อกรอกข้อมูล</p>
+</div>
+
+<div class="card">
+<h2>📂 เปิดไฟล์ Excel</h2>
+
+<input type="file" id="excelFile" accept=".xlsx,.xls">
+
+<button onclick="openFile()">เปิดไฟล์ Excel</button>
+
+<p id="status"></p>
+
+<div class="table-box">
+<table id="excelTable"></table>
+</div>
+
+</div>
+
+<div class="card">
+<h2>📊 Dashboard</h2>
+<a href="dashboard.html">เปิด Dashboard</a>
+</div>
+
+<div class="card">
+<h2>🥧 Pie Chart</h2>
+<a href="pie.html">เปิด Pie Chart</a>
+</div>
+
+<div class="card">
+<h2>⚙ สูตร Auto Meter</h2>
+<a href="formula.html">เปิดสูตรคำนวณ</a>
+</div>
+
+<script>
+
+function openFile(){
+
+const file = document.getElementById('excelFile').files[0];
+
+if(!file){
+
+document.getElementById('status').innerHTML =
+'<span class="error">❌ กรุณาเลือกไฟล์ Excel</span>';
+
+return;
+
+}
+
+const reader = new FileReader();
+
+reader.onload = function(e){
+
+const data = new Uint8Array(e.target.result);
+
+const workbook = XLSX.read(data,{type:'array'});
+
+const sheetName = workbook.SheetNames[0];
+
+const worksheet = workbook.Sheets[sheetName];
+
+const jsonData = XLSX.utils.sheet_to_json(worksheet,{header:1});
+
+document.getElementById('status').innerHTML =
+'<span class="success">✅ โหลดไฟล์สำเร็จ : '
++ file.name +
+'<br>📊 จำนวนข้อมูล : '
++ jsonData.length +
+' แถว</span>';
+
+showTable(jsonData);
+
+};
+
+reader.readAsArrayBuffer(file);
+
+}
+
+function showTable(data){
+
+let table = document.getElementById('excelTable');
+
+table.innerHTML = '';
+
+data.forEach((row,rowIndex)=>{
+
+let tr = document.createElement('tr');
+
+row.forEach(cell=>{
+
+let td;
+
+if(rowIndex === 0){
+td = document.createElement('th');
+}else{
+td = document.createElement('td');
+}
+
+td.textContent = cell;
+
+tr.appendChild(td);
+
+});
+
+table.appendChild(tr);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
